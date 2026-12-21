@@ -1,0 +1,4 @@
+/* Without JavaScript: a plain page on a still sky. */
+#world, #term, #openshift, #btn-overview, .arrows, .win canvas { display: none !important; }
+body { background: linear-gradient(#040c26, #1746a0) fixed; }
+.strip { flex-wrap: wrap; }
