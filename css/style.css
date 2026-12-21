@@ -135,9 +135,11 @@ code { font: 700 .92em var(--mono); }
 #roadmap { padding: 12vh 0 20vh; }
 #roadmap h2 { padding: 0 var(--pad); }
 .road { display: flex; flex-direction: column-reverse; margin-top: clamp(30px, 5vw, 70px); }
-.road li { --i: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 18px; margin-left: calc(var(--pad) + var(--i) * 9vw); min-height: clamp(84px, 12.5vh, 132px); padding: 14px clamp(16px, 2.4vw, 36px); background: var(--c); }
-.road li:nth-child(2) { --i: 1; --c: #2438a8; } .road li:nth-child(3) { --i: 2; --c: #6b3bb0; } .road li:nth-child(4) { --i: 3; --c: #b03a86; } .road li:nth-child(5) { --i: 4; --c: #cf4530; }
-.road .name { font-size: clamp(19px, 2.4vw, 38px); line-height: 1.06; font-weight: 800; letter-spacing: -.03em; flex: 0 1 auto; }
+.road li { --i: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 18px; margin-left: calc(var(--pad) + var(--i) * 6.5vw); min-height: clamp(76px, 10.5vh, 112px); padding: 14px clamp(16px, 2.4vw, 36px); background: var(--c); }
+.road li:nth-child(2) { --i: 1; } .road li:nth-child(3) { --i: 2; --c: #2438a8; } .road li:nth-child(4) { --i: 3; } .road li:nth-child(5) { --i: 4; --c: #6b3bb0; } .road li:nth-child(6) { --i: 5; } .road li:nth-child(7) { --i: 6; --c: #b8500c; }
+.road .redhat { --c: #c80000; }
+.road .done + .done { border-bottom: 2px solid #16246e; }
+.road .name { text-wrap: balance; font-size: clamp(19px, 2.15vw, 38px); line-height: 1.06; font-weight: 800; letter-spacing: -.03em; flex: 0 1 auto; }
 .road .box { font: 700 18px var(--mono); white-space: pre; }
 .road .done { background: #fff; color: #16246e; }
 .road .note { font-size: 16px; font-weight: 700; }
@@ -194,7 +196,7 @@ code { font: 700 .92em var(--mono); }
   .note { text-align: left; font-size: 12px; }
   .langs { grid-template-columns: 1fr; gap: 18px; } .lang { flex-direction: row; align-items: center; } .lang .tag { flex: 0 0 42%; font-size: 36px; } .meter { flex: 1; }
   .wall { font-size: 10.6vw; } .wall .tag { line-height: 1.12; text-align: left; }
-  .road li { margin-left: calc(var(--i) * 6vw); }
+  .road li { margin-left: calc(var(--i) * 4.5vw); }
   .contact div { grid-template-columns: 1fr; padding-top: 10px; } .contact a { padding: 4px 0 14px; } .contact dd { font-size: 4.75vw; }
   .ps { font-size: 13.5px; } #out { font-size: 13px; padding-inline: 16px; }
 }
