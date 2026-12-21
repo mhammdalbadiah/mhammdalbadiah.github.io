@@ -1,0 +1,7 @@
+/* Without JavaScript the page is a plain vertical document. */
+html, body { height: auto; overflow: auto; }
+body { display: block; }
+#boot, #term, #rain, #openshift, .tools { display: none; }
+#strip { display: block; overflow: visible; }
+.col { width: auto !important; max-width: 860px; height: auto; margin: 0 auto 20px; }
+.win { overflow: visible; margin-bottom: 20px; }
