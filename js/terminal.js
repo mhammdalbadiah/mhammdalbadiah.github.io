@@ -10,7 +10,7 @@
     github: "https://github.com/mhammdalbadiah",
     linkedin: "https://www.linkedin.com/in/mohammed-al-badiah-7b4294321",
     youtube: "https://www.youtube.com/@itsts_11",
-    email: "mailto:m.a.albadiah@gmail.com"
+    email: "mailto:mo@badiah.dev"
   };
 
   /* ---- helpers ---- */
@@ -32,7 +32,7 @@
   }
   function close() { term.classList.remove("open"); }
   function go(id) {
-    print(span("ok", "focused window: " + id));
+    print(span("ok", "workspace: " + id));
     WM.focus(id);
     if (WM.phone.matches) close();
   }
@@ -132,9 +132,8 @@
     if (/overview/.test(a)) { close(); input.blur(); return WM.overview(); }
     if (/column-right/.test(a)) return WM.step(1);
     if (/column-left/.test(a)) return WM.step(-1);
-    if (/width/.test(a)) return WM.cycleWidth();
     if (/windows/.test(a)) return print(WM.wins.map(function (w) { return (w.id === WM.current() ? "* " : "  ") + link(w.id); }).join("\n"));
-    print(["niri msg windows", "niri msg action focus-column-right", "niri msg action focus-column-left", "niri msg action switch-preset-column-width", "niri msg action toggle-overview"].map(function (c) { return "  " + link(c); }).join("\n"));
+    print(["niri msg windows", "niri msg action focus-column-right", "niri msg action focus-column-left", "niri msg action toggle-overview"].map(function (c) { return "  " + link(c); }).join("\n"));
   }
   function cat(arg) {
     if (/redhat-release|os-release|fedora-release/.test(arg)) return print("Fedora Linux\nUpstream of " + span("r", "Red Hat Enterprise Linux") + ". The lab next door: " + link("openshift"));
@@ -144,20 +143,8 @@
     print(span("e", "cat: " + (arg || "''") + ": No such file or directory") + "\nTry " + link("cat focus.md") + "  " + link("cat tools.txt") + "  " + link("cat roadmap.md"));
   }
 
-  /* ---- matrix rain, only when asked for ---- */
-  var rain = document.getElementById("rain"), rainTimer;
   function matrix() {
-    if (rainTimer) { clearInterval(rainTimer); rainTimer = null; rain.classList.remove("on"); return print("matrix: off"); }
-    if (WM.calm.matches) return print("matrix: skipped, your system asks for reduced motion");
-    var g = rain.getContext("2d"), w = rain.width = innerWidth, h = rain.height = innerHeight, chars = "ابتثجحخدذرزسشصضطظعغفقكلمنهوي01", drops = [];
-    for (var i = 0; i < w / 16; i++) drops[i] = Math.random() * -60;
-    rain.classList.add("on");
-    rainTimer = setInterval(function () {
-      g.globalCompositeOperation = "destination-out"; g.fillStyle = "rgba(0,0,0,.09)"; g.fillRect(0, 0, w, h);
-      g.globalCompositeOperation = "source-over"; g.fillStyle = "#51a2da"; g.font = "15px monospace";
-      drops.forEach(function (y, x) { g.fillText(chars[Math.floor(Math.random() * chars.length)], x * 16, y * 16); drops[x] = y * 16 > h && Math.random() > .97 ? 0 : y + 1; });
-    }, 60);
-    print("matrix: on. Run " + link("matrix") + " again to stop.");
+    print("matrix: " + (window.World.rain() ? "on. Run " + link("matrix") + " again to stop." : "off"));
   }
   function cowsay(t) {
     t = (t || "moo").slice(0, 60);
@@ -173,7 +160,7 @@
       row("niri", ["niri msg windows", "niri msg action toggle-overview", "niri"]),
       row("links", ["github", "linkedin", "youtube", "email", "resume"]),
       row("more", ["grep kubernetes", "theme", "matrix", "cowsay hello", "hack", "banner", "uname", "uptime", "date", "history", "clear"]),
-      span("dim", "keys: / terminal, left and right move, O overview, R width, T wallpaper, Tab completes")
+      span("dim", "keys: / terminal, J and K change workspace, left and right move through projects, O overview, Tab completes")
     ].join("\n"));
   }
 
@@ -198,12 +185,13 @@
     cd: function (a) { var id = (a[0] || "about").replace(/^~?\/|\/$/g, "").replace(/^~$/, "about"); document.getElementById(id) && WM.wins.some(function (w) { return w.id === id; }) ? go(id) : print(span("e", "cd: no such directory: " + id)); },
     cat: function (a) { cat(a.join(" ")); },
     grep: function (a) { var q = a.filter(function (x) { return x[0] !== "-" && x !== "~"; }).join(" ").replace(/^["']|["']$/g, ""); q ? grep(q) : print("usage: grep &lt;word&gt;"); },
-    theme: function (a) { print("wallpaper: " + WM.sky(/^(day|night)$/.test(a[0]) ? a[0] : undefined)); },
+    theme: function (a) { print("sky: " + window.World.sky(a[0])); },
     overview: function () { niri(["overview"]); },
     matrix: matrix, cowsay: function (a) { cowsay(a.join(" ")); },
     banner: function () { print(span("k", " __  __       _\n|  \\/  | ___ | |__   __ _ _ __ ___  _ __ ___   ___  __| |\n| |\\/| |/ _ \\| '_ \\ / _` | '_ ` _ \\| '_ ` _ \\ / _ \\/ _` |\n| |  | | (_) | | | | (_| | | | | | | | | | | |  __/ (_| |\n|_|  |_|\\___/|_| |_|\\__,_|_| |_| |_|_| |_| |_|\\___|\\__,_|"), "art"); },
     devops: function () { print("plan  code  build  test  release  deploy  operate  monitor\n" + span("dim", "and back to plan")); },
     hack: function () {
+      window.World.glitch();
       print(span("w", "type=AVC msg=audit: denied { hack } for comm=\"visitor\" tclass=portfolio permissive=0"));
       setTimeout(function () { print("SELinux stopped you. The lab is open though: " + link("oc delete pod --all")); }, 700);
     },
@@ -273,6 +261,6 @@
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-run], .tag");
     if (b) run(b.dataset.run || 'grep "' + text(b) + '"');
-    else if (WM.phone.matches && e.target.closest("#strip")) close();
+    else if (WM.phone.matches && e.target.closest("main")) close();
   });
 })();

@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
-<meta name="theme-color" content="#0b1a33"/>
-<meta name="color-scheme" content="dark light"/>
+<meta name="theme-color" content="#050f2b"/>
+<meta name="color-scheme" content="dark"/>
 <title>mohammed al-badiah // cloud &amp; devops eng</title>
 <meta name="description" content="Mohammed Al-badiah — Cloud & DevOps Engineer. Linux, AWS, automation, infrastructure."/>
 <meta name="author" content="Mohammed Al-badiah"/>
@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="mohammed al-badiah // cloud &amp; devops eng"/>
 <meta name="twitter:description" content="Mohammed Al-badiah — Cloud & DevOps Engineer. Linux, AWS, automation, infrastructure."/>
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23294172'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='20' font-weight='700' fill='%23ffffff' text-anchor='middle'%3E_%3C/text%3E%3C/svg%3E"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b57d0'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='20' font-weight='700' fill='%23ffffff' text-anchor='middle'%3E_%3C/text%3E%3C/svg%3E"/>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,29 +29,24 @@
 </head>
 <body>
 
-<div id="wallpaper" aria-hidden="true">
-  <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
-    <g class="stars"><circle cx="120" cy="90" r="1.6"/><circle cx="260" cy="210" r="1.1"/><circle cx="395" cy="70" r="1.3"/><circle cx="520" cy="160" r="1.8"/><circle cx="1080" cy="190" r="1.7"/><circle cx="1400" cy="70" r="1.3"/><circle cx="1510" cy="220" r="1.6"/><circle cx="60" cy="290" r="1.2"/><circle cx="455" cy="290" r="1"/></g>
-    <circle class="orb" cx="1235" cy="205" r="74"/>
-    <path class="r1" d="M0 420 L150 412 L168 440 L330 436 L352 396 L560 390 L584 452 L760 462 L790 418 L1010 410 L1034 380 L1230 376 L1256 436 L1420 444 L1446 404 L1600 398 V900 H0Z"/>
-    <path class="r2" d="M0 520 L90 516 L118 560 L250 572 L286 498 L300 492 L520 488 L540 530 L566 600 L720 612 L760 560 L905 552 L930 584 L1090 590 L1128 508 L1142 500 L1390 494 L1412 540 L1440 606 L1600 616 V900 H0Z"/>
-    <path class="r3" d="M0 640 L200 632 L226 668 L262 740 L430 752 L520 742 L640 716 L668 650 L684 642 L980 636 L1004 676 L1040 752 L1210 764 L1330 736 L1366 690 L1600 680 V900 H0Z"/>
-    <path class="r4" d="M0 800 C260 762 420 828 700 806 S1220 778 1600 822 V900 H0Z"/>
-  </svg>
-</div>
-
-<div id="boot" aria-hidden="true">
-<p>Booting Fedora Linux on badiah.dev</p>
-<p><b>[  OK  ]</b> Mounted /home/mohammed</p>
-<p><b>[  OK  ]</b> Started NetworkManager.service</p>
-<p><b>[  OK  ]</b> Loaded SELinux policy: enforcing</p>
-<p><b>[  OK  ]</b> Started podman.socket</p>
-<p><b>[  OK  ]</b> Started niri.service, a scrollable-tiling compositor</p>
-<p><b>[  OK  ]</b> Reached target graphical.target</p>
-</div>
+<canvas id="world" aria-hidden="true"></canvas>
 
 <header id="bar">
+  <a class="home" href="#about">badiah.dev</a>
   <nav aria-label="Sections">
+    <a href="#certs">certs</a>
+    <a href="#projects">projects</a>
+    <a href="#openshift">openshift</a>
+    <a href="#stack">stack</a>
+    <a href="#roadmap">roadmap</a>
+    <a href="#contact">contact</a>
+  </nav>
+  <button type="button" id="btn-overview" aria-haspopup="dialog">overview</button>
+</header>
+
+<dialog id="overview" aria-label="All sections">
+  <button type="button" class="shut">close</button>
+  <nav>
     <a href="#about">about</a>
     <a href="#certs">certs</a>
     <a href="#projects">projects</a>
@@ -60,58 +55,56 @@
     <a href="#roadmap">roadmap</a>
     <a href="#contact">contact</a>
   </nav>
-  <div class="tools">
-    <time id="clock"></time>
-    <button type="button" id="btn-width" title="Change window width (R)">width</button>
-    <button type="button" id="btn-overview" title="Show all windows (O)" aria-pressed="false">overview</button>
-    <button type="button" id="btn-sky" title="Switch wallpaper (T)">day</button>
-  </div>
-</header>
+</dialog>
 
-<main id="strip">
+<main>
 
-  <div class="col lead" data-w="58">
-    <div class="title">
-      <h1>Mohammed <span>Al-badiah</span></h1>
-      <p>Cloud &amp; DevOps Engineer</p>
+  <section id="about" class="ws" aria-label="about">
+    <div class="hero">
+      <h1><span>Mohammed</span> <span>Al-badiah</span></h1>
+      <p class="role">Cloud &amp; DevOps Engineer</p>
     </div>
-    <section class="win" id="about" aria-label="about" tabindex="0">
-        <p class="prompt"><span class="br">[</span><span class="u">mohammed@fedora</span> <span class="dir">~</span><span class="br">]$</span> <button type="button" class="cmd" data-run="fastfetch" title="Run in the terminal">fastfetch</button></p>
-        <dl class="facts">
-          <div><dt>name</dt><dd>Mohammed Abdullah Al-badiah</dd></div>
-          <div><dt>role</dt><dd>Cloud &amp; DevOps Engineer</dd></div>
-          <div><dt>based</dt><dd>Riyadh, Saudi Arabia</dd></div>
-          <div><dt>studying</dt><dd>B.Sc. IT &middot; Majmaah University <span class="dim">(Cloud Computing)</span></dd></div>
-          <div><dt>os</dt><dd>Fedora Linux <span class="dim">(yes, I use it btw)</span></dd></div>
-          <div><dt>status</dt><dd class="ok">open to opportunities</dd></div>
-        </dl>
-        <p class="bio">I build, automate, and operate <strong>cloud infrastructure</strong> and Linux systems.
+    <div class="bio">
+      <p id="bio">I build, automate, and operate <strong>cloud infrastructure</strong> and Linux systems.
           I run a <strong>homelab</strong> with a Proxmox hypervisor and Raspberry Pi,
           write tools to make my workflow faster, and care about <strong>clean,
           maintainable code</strong>. Holder of the <strong>AWS Solutions Architect
           Associate (SAA-C03)</strong> certification, and sharpening my skills toward modern DevOps stacks.</p>
-        <p class="prompt"><span class="br">[</span><span class="u">mohammed@fedora</span> <span class="dir">~</span><span class="br">]$</span> <button type="button" class="cmd" data-run="cat focus.md" title="Run in the terminal">cat focus.md</button></p>
+    </div>
+    <div class="facts-wrap">
+      <div>
+        <p class="prompt"><span class="u">[mohammed@fedora ~]$</span> <button type="button" class="cmd" data-run="fastfetch">fastfetch</button></p>
+        <dl class="facts">
+          <div><dt>name</dt><dd>Mohammed Abdullah Al-badiah</dd></div>
+          <div><dt>role</dt><dd>Cloud &amp; DevOps Engineer</dd></div>
+          <div><dt>based</dt><dd>Riyadh, Saudi Arabia</dd></div>
+          <div><dt>studying</dt><dd>B.Sc. IT &middot; Majmaah University (Cloud Computing)</dd></div>
+          <div><dt>os</dt><dd>Fedora Linux (yes, I use it btw)</dd></div>
+          <div><dt>status</dt><dd>open to opportunities</dd></div>
+        </dl>
+      </div>
+      <div>
+        <p class="prompt"><span class="u">[mohammed@fedora ~]$</span> <button type="button" class="cmd" data-run="cat focus.md">cat focus.md</button></p>
         <ul class="focus">
             <li>Linux systems administration, shell scripting &amp; automation</li>
             <li>Cloud platforms (AWS focus), containers, infrastructure as code</li>
             <li>Homelab engineering &mdash; Proxmox, Kubernetes, CI/CD, SIEM</li>
             <li>CLI tooling in Go &amp; Python &middot; backend services &amp; APIs</li>
         </ul>
-    </section>
-  </div>
+      </div>
+    </div>
+  </section>
 
-  <div class="col" data-w="50">
-    <section class="win" id="certs" aria-label="certifications" tabindex="0">
-        <p class="prompt"><span class="br">[</span><span class="u">mohammed@fedora</span> <span class="dir">~</span><span class="br">]$</span> <button type="button" class="cmd" data-run="dnf list --installed certs" title="Run in the terminal">dnf list --installed certs</button></p>
-        <h2>Certifications</h2>
-        <div class="list">
-          <details class="item" open>
+  <section id="certs" class="ws" aria-label="certifications">
+    <h2>Certifications</h2>
+    <div class="list">
+          <details class="item">
             <summary><span class="name">Certified Business Professional in Leadership (CBP-LS)</span><span class="when">Dec 2026</span></summary>
             <p>International Business Training Association (IBTA). Leadership, team management, and strategic planning for professionals.</p>
             <div class="tags"><button class="tag" type="button">Leadership</button><button class="tag" type="button">CBP</button><button class="tag" type="button">Team Management</button><button class="tag" type="button">Strategic Planning</button><button class="tag" type="button">IBTA</button></div>
             <div class="links"><a href="certs/cbp-ls.jpg" target="_blank" rel="noopener noreferrer">view &#8599;</a><span class="id">ID: IBTAMEAF61214428</span></div>
           </details>
-          <details class="item" open>
+          <details class="item">
             <summary><span class="name">AWS Certified Solutions Architect &ndash; Associate</span><span class="when">Aug 2026</span></summary>
             <p>Amazon Web Services. Designing resilient, secure, high-performing, and cost-optimized architectures &mdash; compute, storage, networking, databases, and IAM at an associate level.</p>
             <div class="tags"><button class="tag" type="button">AWS</button><button class="tag" type="button">Solutions Architect</button><button class="tag" type="button">IAM</button><button class="tag" type="button">VPC</button><button class="tag" type="button">RDS</button><button class="tag" type="button">Route 53</button></div>
@@ -141,98 +134,97 @@
             <div class="tags"><button class="tag" type="button">SQL</button><button class="tag" type="button">Databases</button><button class="tag" type="button">U-M</button></div>
             <div class="links"><a href="https://coursera.org/verify/1LM068I1FOE2" target="_blank" rel="noopener noreferrer">verify &#8599;</a></div>
           </details>
-        </div>
-    </section>
-  </div>
+    </div>
+  </section>
 
-  <div class="col" data-w="66">
-    <section class="win" id="projects" aria-label="projects" tabindex="0">
-        <p class="prompt"><span class="br">[</span><span class="u">mohammed@fedora</span> <span class="dir">~</span><span class="br">]$</span> <button type="button" class="cmd" data-run="ls projects" title="Run in the terminal">ls projects</button></p>
-        <h2>Projects</h2>
-        <div class="grid">
-          <article class="item">
-            <header><h3 class="name">Ember &mdash; Spotify in the terminal</h3><span class="when">v1.0 &middot; 2026</span></header>
+  <section id="projects" class="ws" aria-label="projects">
+    <div class="pin">
+      <div class="phead"><h2>Projects</h2>
+        <div class="arrows"><button type="button" data-step="-1" aria-label="Previous project">&larr;</button><button type="button" data-step="1" aria-label="Next project">&rarr;</button></div>
+      </div>
+      <div class="strip" id="strip">
+          <article class="item win fire">
+            <canvas data-art="fire" aria-hidden="true"></canvas>
+            <div class="body"><header><h3 class="name">Ember &mdash; Spotify in the terminal</h3><span class="when">v1.0 &middot; 2026</span></header>
             <p>Fast Rust TUI Spotify player. Real-pixel album art (kitty, sixel, iTerm2), synced lyrics with right-to-left Arabic, accent colours taken from the cover, eight themes, command palette, Spotify Connect via librespot, Discord status.</p>
             <div class="tags"><button class="tag" type="button">Rust</button><button class="tag" type="button">TUI</button><button class="tag" type="button">ratatui</button><button class="tag" type="button">Tokio</button><button class="tag" type="button">librespot</button><button class="tag" type="button">Spotify API</button></div>
             <div class="links"><a href="https://github.com/mhammdalbadiah/Ember" target="_blank" rel="noopener noreferrer">source &#8599;</a></div>
-          </article>
-          <article class="item">
-            <header><h3 class="name">Homelab &mdash; Proxmox + Raspberry Pi</h3><span class="when">infrastructure</span></header>
+          </div></article>
+          <article class="item win rack">
+            <canvas data-art="rack" aria-hidden="true"></canvas>
+            <div class="body"><header><h3 class="name">Homelab &mdash; Proxmox + Raspberry Pi</h3><span class="when">infrastructure</span></header>
             <p>Xeon E5-2690 (32 GB, Proxmox VE) + Raspberry Pi 5. VMs: Kubernetes (k3s), Jenkins CI/CD, Wazuh SIEM, pfSense, Pi-hole, MinIO, Samba NAS, Tailscale, PaperMC, custom Arabic Matrix rain OLED display.</p>
             <div class="tags"><button class="tag" type="button">Proxmox</button><button class="tag" type="button">Kubernetes</button><button class="tag" type="button">Jenkins</button><button class="tag" type="button">Wazuh</button><button class="tag" type="button">pfSense</button><button class="tag" type="button">Tailscale</button><button class="tag" type="button">Linux</button></div>
             <div class="links"><a href="https://github.com/mhammdalbadiah/homelab-infra.git" target="_blank" rel="noopener noreferrer">source &#8599;</a></div>
-          </article>
-          <article class="item">
-            <header><h3 class="name">AirlineSystem</h3><span class="when">team lead &middot; 2026</span></header>
+          </div></article>
+          <article class="item win globe">
+            <canvas data-art="globe" aria-hidden="true"></canvas>
+            <div class="body"><header><h3 class="name">AirlineSystem</h3><span class="when">team lead &middot; 2026</span></header>
             <p>C++ airline management console app. Custom Linked Lists, Stacks, Queues (no STL). Led 5-person university team; built core entry point, build system, UI, and bug fixes.</p>
             <div class="tags"><button class="tag" type="button">C++</button><button class="tag" type="button">Data Structures</button><button class="tag" type="button">Make</button><button class="tag" type="button">OOP</button></div>
             <div class="links"><a href="https://github.com/mhammdalbadiah/AirlineSystem" target="_blank" rel="noopener noreferrer">source &#8599;</a></div>
-          </article>
-          <article class="item">
-            <header><h3 class="name">g &mdash; git task runner</h3><span class="when">2026</span></header>
+          </div></article>
+          <article class="item win graph">
+            <canvas data-art="graph" aria-hidden="true"></canvas>
+            <div class="body"><header><h3 class="name">g &mdash; git task runner</h3><span class="when">2026</span></header>
             <p>Lightweight Go CLI wrapping Git workflows into short commands (<code>g build</code>, <code>g push</code>). Reduces friction, standardizes daily git ops.</p>
             <div class="tags"><button class="tag" type="button">Go</button><button class="tag" type="button">CLI</button><button class="tag" type="button">Git</button><button class="tag" type="button">Automation</button></div>
             <div class="links"><a href="https://github.com/mhammdalbadiah/G" target="_blank" rel="noopener noreferrer">source &#8599;</a></div>
-          </article>
-        </div>
-    </section>
-  </div>
+          </div></article>
+      </div>
+    </div>
+  </section>
 
-  <div class="col" data-w="66">
-    <section class="win red" id="openshift" aria-label="OpenShift lab" tabindex="0">
-        <p class="prompt"><span class="br">[</span><span class="u">mohammed@openshift</span> <span class="dir">~</span><span class="br">]$</span> <button type="button" class="cmd" data-run="oc get pods" title="Run in the terminal">oc get pods</button></p>
-        <h2>OpenShift lab</h2>
-        <p class="lede">My projects as pods on a small cluster. Delete a pod and its ReplicaSet starts a new one. Drain a node and its pods move.</p>
-        <div id="nodes" class="nodes"></div>
+  <section id="openshift" class="ws" aria-label="OpenShift lab">
+    <div class="pin">
+      <div class="lead"><h2>OpenShift lab</h2>
+        <p>My projects, running as pods. Tap one to kill it and watch the cluster heal.</p></div>
+      <div id="labels"></div>
+      <div class="panel">
+        <p id="event" role="status">oc get events</p>
         <div id="deps" class="deps"></div>
-        <ol id="events" class="events" aria-label="Cluster events"></ol>
-        <p class="dim small">A simulation that runs in your browser. Not affiliated with Red Hat.</p>
-    </section>
-  </div>
+        <div id="nodes" class="nodes"></div>
+        <p class="note">Simulated in your browser. Not affiliated with Red Hat.</p>
+      </div>
+    </div>
+  </section>
 
-  <div class="col stacked" data-w="42">
-    <section class="win" id="stack" aria-label="stack and languages" tabindex="0">
-        <p class="prompt"><span class="br">[</span><span class="u">mohammed@fedora</span> <span class="dir">~</span><span class="br">]$</span> <button type="button" class="cmd" data-run="rpm -qa" title="Run in the terminal">rpm -qa</button></p>
-        <h2>Stack &amp; languages</h2>
-        <ul class="langs">
+  <section id="stack" class="ws" aria-label="stack and languages">
+    <h2>Stack &amp; languages</h2>
+    <ul class="langs">
             <li class="lang"><button class="tag plain" type="button">C++</button><span class="meter" role="img" aria-label="5 out of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></li>
             <li class="lang"><button class="tag plain" type="button">Go</button><span class="meter" role="img" aria-label="4 out of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></li>
             <li class="lang"><button class="tag plain" type="button">Python</button><span class="meter" role="img" aria-label="4 out of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></li>
             <li class="lang"><button class="tag plain" type="button">Bash</button><span class="meter" role="img" aria-label="4 out of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></li>
             <li class="lang"><button class="tag plain" type="button">SQL</button><span class="meter" role="img" aria-label="4 out of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></li>
-        </ul>
-        <p class="prompt"><span class="br">[</span><span class="u">mohammed@fedora</span> <span class="dir">~</span><span class="br">]$</span> <button type="button" class="cmd" data-run="cat tools.txt" title="Run in the terminal">cat tools.txt</button></p>
-        <div class="tags"><button class="tag" type="button">Linux</button><button class="tag" type="button">Git</button><button class="tag" type="button">Docker</button><button class="tag" type="button">Proxmox</button><button class="tag" type="button">Kubernetes</button><button class="tag" type="button">Jenkins</button><button class="tag" type="button">Terraform</button><button class="tag" type="button">AWS</button><button class="tag" type="button">Tailscale</button><button class="tag" type="button">Pi-hole</button><button class="tag" type="button">HashiCorp Vault</button><button class="tag" type="button">Ollama</button><button class="tag" type="button">fish</button><button class="tag" type="button">Neovim</button><button class="tag" type="button">VS Code</button><button class="tag" type="button">Vim</button></div>
-    </section>
-    <section class="win" id="roadmap" aria-label="roadmap" tabindex="0">
-        <p class="prompt"><span class="br">[</span><span class="u">mohammed@fedora</span> <span class="dir">~/goals</span><span class="br">]$</span> <button type="button" class="cmd" data-run="cat roadmap.md" title="Run in the terminal">cat roadmap.md</button></p>
-        <h2>Roadmap</h2>
-        <ul class="road">
+    </ul>
+    <div class="tags wall"><button class="tag" type="button">Linux</button><button class="tag" type="button">Git</button><button class="tag" type="button">Docker</button><button class="tag" type="button">Proxmox</button><button class="tag" type="button">Kubernetes</button><button class="tag" type="button">Jenkins</button><button class="tag" type="button">Terraform</button><button class="tag" type="button">AWS</button><button class="tag" type="button">Tailscale</button><button class="tag" type="button">Pi-hole</button><button class="tag" type="button">HashiCorp Vault</button><button class="tag" type="button">Ollama</button><button class="tag" type="button">fish</button><button class="tag" type="button">Neovim</button><button class="tag" type="button">VS Code</button><button class="tag" type="button">Vim</button></div>
+  </section>
+
+  <section id="roadmap" class="ws" aria-label="roadmap">
+    <h2>Roadmap</h2>
+    <ul class="road">
             <li class="done"><span class="box">[✔]</span><span class="name">AWS Solutions Architect Associate (SAA-C03)</span><span class="note">&mdash; completed</span></li>
             <li class="todo"><span class="box">[ ]</span><span class="name">CKA (Certified Kubernetes Administrator)</span></li>
             <li class="todo"><span class="box">[ ]</span><span class="name">Terraform Associate</span></li>
             <li class="todo"><span class="box">[ ]</span><span class="name">AWS DevOps Engineer Professional (DOP-C02)</span></li>
             <li class="todo"><span class="box">[ ]</span><span class="name">AWS SysOps Administrator (SOA-C02)</span></li>
-        </ul>
-    </section>
-  </div>
+    </ul>
+  </section>
 
-  <div class="col" data-w="42">
-    <section class="win" id="contact" aria-label="connect" tabindex="0">
-        <p class="prompt"><span class="br">[</span><span class="u">mohammed@fedora</span> <span class="dir">~</span><span class="br">]$</span> <button type="button" class="cmd" data-run="./connect.sh" title="Run in the terminal">./connect.sh</button></p>
-        <h2>Connect</h2>
-        <dl class="contact">
-            <div><dt>email</dt><dd><a href="mailto:mo@badiah.dev">mo@badiah.dev</a></dd></div>
-            <div><dt>github</dt><dd><a href="https://github.com/mhammdalbadiah" target="_blank" rel="noopener noreferrer">github.com/mhammdalbadiah &#8599;</a></dd></div>
-            <div><dt>linkedin</dt><dd><a href="https://www.linkedin.com/in/mohammed-al-badiah-7b4294321" target="_blank" rel="noopener noreferrer">linkedin.com/in/mohammed-al-badiah &#8599;</a></dd></div>
-            <div><dt>youtube</dt><dd><a href="https://www.youtube.com/@itsts_11" target="_blank" rel="noopener noreferrer">youtube.com/@itsts_11 &#8599;</a></dd></div>
-        </dl>
-        <footer>
-          <p>built with html &middot; css &middot; vanilla js &middot; zero frameworks</p>
-          <p>&copy; 2026 mohammed al-badiah &middot; all rights reserved</p>
-        </footer>
-    </section>
-  </div>
+  <section id="contact" class="ws" aria-label="connect">
+    <h2>Connect</h2>
+    <dl class="contact">
+        <div><dt>email</dt><dd><a href="mailto:mo@badiah.dev">mo@badiah.dev</a></dd></div>
+        <div><dt>github</dt><dd><a href="https://github.com/mhammdalbadiah" target="_blank" rel="noopener noreferrer">github.com/mhammdalbadiah &#8599;</a></dd></div>
+        <div><dt>linkedin</dt><dd><a href="https://www.linkedin.com/in/mohammed-al-badiah-7b4294321" target="_blank" rel="noopener noreferrer">linkedin.com/in/mohammed-al-badiah &#8599;</a></dd></div>
+        <div><dt>youtube</dt><dd><a href="https://www.youtube.com/@itsts_11" target="_blank" rel="noopener noreferrer">youtube.com/@itsts_11 &#8599;</a></dd></div>
+    </dl>
+    <footer>
+      <p>built with html &middot; css &middot; vanilla js &middot; zero frameworks</p>
+      <p>&copy; 2026 mohammed al-badiah &middot; all rights reserved</p>
+    </footer>
+  </section>
 
 </main>
 
@@ -242,18 +234,18 @@
     <button type="button" id="term-close" aria-label="Close terminal output">close</button>
   </div>
   <div id="chips" aria-label="Suggested commands">
-    <button type="button" data-run="help">help</button><button type="button" data-run="fastfetch">fastfetch</button><button type="button" data-run="oc get pods">oc get pods</button><button type="button" data-run="oc delete pod --all">oc delete pod --all</button><button type="button" data-run="systemctl status mohammed">systemctl status</button><button type="button" data-run="niri msg action toggle-overview">niri overview</button><button type="button" data-run="cat /etc/redhat-release">redhat-release</button><button type="button" data-run="matrix">matrix</button>
+    <button type="button" data-run="help">help</button><button type="button" data-run="fastfetch">fastfetch</button><button type="button" data-run="oc delete pod --all">oc delete pod --all</button><button type="button" data-run="matrix">matrix</button><button type="button" data-run="theme">theme</button><button type="button" data-run="systemctl status mohammed">systemctl status</button><button type="button" data-run="hack">hack</button>
   </div>
   <label class="line">
-    <span class="ps" aria-hidden="true">[<b>mohammed@fedora</b> ~]$</span>
+    <span class="ps" aria-hidden="true">[mohammed@fedora ~]$</span>
     <input id="in" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Terminal input" placeholder="type help"/>
   </label>
 </div>
 
-<canvas id="rain" aria-hidden="true"></canvas>
-
 <script src="js/cluster.js"></script>
-<script src="js/wm.js"></script>
+<script src="js/world.js"></script>
+<script src="js/art.js"></script>
+<script src="js/site.js"></script>
 <script src="js/terminal.js"></script>
 </body>
 </html>

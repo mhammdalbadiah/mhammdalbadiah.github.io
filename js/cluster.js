@@ -88,65 +88,43 @@ window.Cluster = (function () {
   };
 })();
 
-/* The lab window. Pod buttons are kept between renders so focus and transitions survive. */
+/* The controls around the 3D cluster. The pods themselves are drawn and labelled by world.js. */
 (function () {
   "use strict";
-  var C = window.Cluster, nodesEl = document.getElementById("nodes"), depsEl = document.getElementById("deps"), eventsEl = document.getElementById("events");
-  var podEls = {}, nodeEls = {}, depEls = {};
-
+  var C = window.Cluster, depEls = {}, nodeEls = {};
   function make(tag, cls, text) {
     var el = document.createElement(tag);
     if (cls) el.className = cls;
     if (text) el.textContent = text;
+    if (tag === "button") el.type = "button";
     return el;
   }
-  C.nodes.forEach(function (n) {
-    var box = make("div", "node"), head = make("header"), btn = make("button"), list = make("div", "pods");
-    btn.type = "button";
-    btn.addEventListener("click", function () { C.setReady(n.name, !n.ready); });
-    head.append(make("span", "", n.name), btn);
-    box.append(head, list); nodesEl.append(box);
-    nodeEls[n.name] = { box: box, btn: btn, list: list };
-  });
   C.deps.forEach(function (d) {
-    var row = make("div", "dep"), ctl = make("div"), less = make("button", "", "−"), n = make("span", "n"), more = make("button", "", "+");
-    less.type = more.type = "button";
+    var row = make("div", "dep"), less = make("button", "", "−"), n = make("b"), more = make("button", "", "+");
     less.setAttribute("aria-label", "Scale " + d.name + " down");
     more.setAttribute("aria-label", "Scale " + d.name + " up");
     less.addEventListener("click", function () { C.scale(d.name, d.want - 1); });
     more.addEventListener("click", function () { C.scale(d.name, d.want + 1); });
-    ctl.append(less, n, more); row.append(make("span", "", d.name), ctl); depsEl.append(row);
+    row.append(make("span", "", d.name), less, n, more);
+    document.getElementById("deps").append(row);
     depEls[d.name] = { n: n, less: less, more: more };
   });
-
+  C.nodes.forEach(function (n) {
+    var btn = make("button");
+    btn.addEventListener("click", function () { C.setReady(n.name, !n.ready); });
+    document.getElementById("nodes").append(btn);
+    nodeEls[n.name] = btn;
+  });
   C.onChange(function () {
-    var seen = {};
-    C.pods.forEach(function (p) {
-      seen[p.name] = true;
-      var el = podEls[p.name];
-      if (!el) {
-        el = podEls[p.name] = make("button"); el.type = "button";
-        el.append(make("b", "", p.dep), make("span"));
-        el.addEventListener("click", function () { C.remove(p.name); });
-        nodeEls[p.node].list.append(el);
-      }
-      el.className = "pod " + p.status;
-      el.lastChild.textContent = p.status === "ContainerCreating" ? "Creating" : p.status;
-      el.setAttribute("aria-label", "Delete pod " + p.name + ", " + p.status);
-      el.title = "oc delete pod " + p.name;
-    });
-    Object.keys(podEls).forEach(function (k) { if (!seen[k]) { podEls[k].remove(); delete podEls[k]; } });
-    C.nodes.forEach(function (n) {
-      var e = nodeEls[n.name];
-      e.box.classList.toggle("off", !n.ready);
-      e.btn.textContent = n.ready ? "drain" : "uncordon";
-      e.btn.setAttribute("aria-label", (n.ready ? "Drain " : "Uncordon ") + n.name);
-    });
     C.deps.forEach(function (d) {
-      var e = depEls[d.name], up = C.pods.filter(function (p) { return p.dep === d.name && p.status === "Running"; }).length;
-      e.n.textContent = up + "/" + d.want;
+      var e = depEls[d.name];
+      e.n.textContent = C.pods.filter(function (p) { return p.dep === d.name && p.status === "Running"; }).length + "/" + d.want;
       e.less.disabled = d.want === 0; e.more.disabled = d.want === C.MAX;
     });
-    eventsEl.replaceChildren.apply(eventsEl, (C.events.length ? C.events.slice(0, 4) : ["No events yet. Tap a pod to delete it."]).map(function (t) { return make("li", "", t); }));
+    C.nodes.forEach(function (n) {
+      nodeEls[n.name].textContent = (n.ready ? "drain " : "uncordon ") + n.name.replace("-", "\u2011");
+      nodeEls[n.name].classList.toggle("off", !n.ready);
+    });
+    document.getElementById("event").textContent = C.events[0] || "All pods running";
   });
 })();
