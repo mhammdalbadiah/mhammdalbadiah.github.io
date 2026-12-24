@@ -121,7 +121,7 @@
       return print(have ? "Package " + span("k", have) + " is already installed.\nNothing to do." : span("e", "No match for argument: " + q));
     }
     if (args[0] === "upgrade" || args[0] === "update") return print("Next in the queue:\n" + names("#roadmap .todo .name").map(function (r) { return "  " + esc(r); }).join("\n"));
-    print(["dnf list --installed", "dnf search kubernetes", "dnf install docker", "dnf upgrade"].map(function (c) { return "  " + link(c); }).join("\n"));
+    print(["dnf list --installed", "dnf search kubernetes", "dnf install podman", "dnf upgrade"].map(function (c) { return "  " + link(c); }).join("\n"));
   }
   function systemctl(args) {
     if (args[0] !== "status") return print("usage: " + link("systemctl status mohammed"));
