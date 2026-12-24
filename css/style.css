@@ -62,6 +62,10 @@ h1 span { display: block; white-space: nowrap; }
 .facts dd, .focus li { font-size: 18px; font-weight: 600; line-height: 1.45; }
 .focus li { padding: 11px 0; border-top: 1.5px solid var(--hair); }
 
+.exp-wrap { align-items: end; padding-bottom: 14vh; }
+.job { font-size: clamp(36px, 5vw, 78px); line-height: .92; font-weight: 900; letter-spacing: -.05em; text-wrap: balance; }
+.org { margin-top: 12px; font-size: clamp(18px, 1.7vw, 25px); font-weight: 700; letter-spacing: -.02em; }
+
 /* ---------- certs ---------- */
 #certs { padding-block: 12vh 22vh; }
 .list { margin-top: clamp(36px, 6vw, 90px); }
@@ -180,6 +184,7 @@ code { font: 700 .92em var(--mono); }
   h1 { font-size: min(16.4vw, 20svh); }
   h2 { font-size: 13.6vw; }
   .facts-wrap { grid-template-columns: 1fr; padding-bottom: 12vh; }
+  .exp-wrap { gap: 30px; }
   .facts div { grid-template-columns: 92px minmax(0, 1fr); }
   summary { flex-direction: column-reverse; gap: 6px; }
   #projects .pin { padding: 8vh 0 14vh; }
