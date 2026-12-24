@@ -137,10 +137,11 @@
   }
   function cat(arg) {
     if (/redhat-release|os-release|fedora-release/.test(arg)) return print("Fedora Linux\nUpstream of " + span("r", "Red Hat Enterprise Linux") + ". The lab next door: " + link("openshift"));
-    if (/focus/.test(arg)) return print(names("#about .focus li").map(function (l) { return "&gt; " + esc(l); }).join("\n"));
+    if (/focus/.test(arg)) return print(names("#about .focus:not(.exp) li").map(function (l) { return "&gt; " + esc(l); }).join("\n"));
+    if (/experience/.test(arg)) return print(span("k", names("#about .job")[0]) + ", " + esc(names("#about .org")[0]) + "\n" + names("#about .exp li").map(function (l) { return "&gt; " + esc(l); }).join("\n"));
     if (/tools/.test(arg)) return print(esc(names("#stack .tags .tag").join("  ")));
     if (/roadmap/.test(arg)) return print(names("#roadmap li").map(esc).join("\n"));
-    print(span("e", "cat: " + (arg || "''") + ": No such file or directory") + "\nTry " + link("cat focus.md") + "  " + link("cat tools.txt") + "  " + link("cat roadmap.md"));
+    print(span("e", "cat: " + (arg || "''") + ": No such file or directory") + "\nTry " + link("cat experience.md") + "  " + link("cat focus.md") + "  " + link("cat tools.txt") + "  " + link("cat roadmap.md"));
   }
 
   function matrix() {
