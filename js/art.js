@@ -23,7 +23,7 @@
     },
     /* Homelab: a rack with blinking lights */
     rack: function () {
-      var units = ["fedora", "podman", "k3s", "jenkins", "wazuh", "pi-hole", "minio", "samba", "tailscale"];
+      var units = ["fedora", "podman", "k3s", "jenkins", "wazuh", "prometheus", "pi-hole", "samba", "tailscale"];
       return function (put, cols, rows, t) {
         units.forEach(function (name, i) {
           var y = Math.round(1 + i * (rows - 2) / units.length), x;
